@@ -23,7 +23,7 @@ const TXT = {
     open: "Öffnen",
     a: { name: "GCC Market Entry", dir: "Europa nach Golfregion", desc: "Für europäische Unternehmen, die nach Saudi Arabien, in die VAE, nach Katar, Kuwait, Bahrain oder Oman expandieren wollen.", f: FEAT_DE },
     b: { name: "Europe Market Entry", dir: "Golfregion nach Europa", desc: "Für Unternehmen und Investoren aus der Golfregion mit Blick auf Deutschland, Frankreich, Großbritannien, Italien, Spanien oder die Niederlande. Mit arabischer Oberfläche (RTL).", f: ["Dieselbe Bewertungslogik mit fünf Faktoren, gespiegelt auf europäische Zielmärkte", "Neutraler Vergleich europäischer Märkte, einschließlich Branchen nach Scharia Vorgaben", "Eigener Abschnitt für Deutschland und Unternehmen aus der DACH Region", "Oberfläche auf Arabisch (RTL), Deutsch und Englisch", ...FEAT_DE.slice(4)] },
-    pf: "Zum Portfolio", signedAs: "Angemeldet als", logout: "Abmelden", signin: "Anmelden", legal: "Rechtliches", disc: "Entscheidungsgrundlage auf Basis fester Regeln. Keine Rechtsberatung, Steuerberatung oder Anlageberatung. Alle Angaben ohne Gewähr.", langs: "Sprache",
+    pf: "Zum Portfolio", signedAs: "Angemeldet als", logout: "Abmelden", signin: "Anmelden", legal: "Rechtliches", imp: "Impressum", priv: "Datenschutz", disc: "Entscheidungsgrundlage auf Basis fester Regeln. Keine Rechtsberatung, Steuerberatung oder Anlageberatung. Alle Angaben ohne Gewähr.", langs: "Sprache",
     opts: "Wie möchten Sie starten?", optsHint: "Die Wahl gilt für beide Tools und bleibt gespeichert. Eine Anmeldung ist nur für das Konto nötig und erfolgt nur hier.",
     mDemo: "Mit Demodaten testen", mDemoD: "Ohne Login. Beispieldaten sind vorausgefüllt, ideal zum schnellen Ansehen.",
     mAccount: "Mit Konto und gespeicherten Daten", mAccountD: "Anmeldung per Mailadresse. Ihre Analysen werden gespeichert und sind auf jedem Gerät verfügbar.",
@@ -38,7 +38,7 @@ const TXT = {
     open: "Open",
     a: { name: "GCC Market Entry", dir: "Europe to Gulf region", desc: "For European companies that want to expand to Saudi Arabia, the UAE, Qatar, Kuwait, Bahrain or Oman.", f: FEAT_EN },
     b: { name: "Europe Market Entry", dir: "Gulf region to Europe", desc: "For companies and investors from the Gulf region looking at Germany, France, the UK, Italy, Spain or the Netherlands. With an Arabic interface (RTL).", f: ["The same five factor scoring logic, mirrored for European target markets", "Neutral comparison of European markets, including sectors that follow Sharia rules", "A dedicated section for Germany and companies from the DACH region", "Interface in Arabic (RTL), German and English", ...FEAT_EN.slice(4)] },
-    pf: "View portfolio", signedAs: "Signed in as", logout: "Sign out", signin: "Sign in", legal: "Legal", disc: "A decision basis built on fixed rules. Not legal, tax or investment advice. No guarantee for any information.", langs: "Language",
+    pf: "View portfolio", signedAs: "Signed in as", logout: "Sign out", signin: "Sign in", legal: "Legal", imp: "Imprint", priv: "Privacy", disc: "A decision basis built on fixed rules. Not legal, tax or investment advice. No guarantee for any information.", langs: "Language",
     opts: "How would you like to start?", optsHint: "Your choice applies to both tools and is remembered. Signing in is only needed for an account and happens only here.",
     mDemo: "Test with demo data", mDemoD: "No login. Sample data is pre filled, ideal for a quick look.",
     mAccount: "With an account and saved data", mAccountD: "Sign in with your email. Your analyses are saved and available on any device.",
@@ -53,7 +53,7 @@ const TXT = {
     open: "فتح",
     a: { name: "GCC Market Entry", dir: "أوروبا إلى منطقة الخليج", desc: "للشركات الأوروبية التي تريد التوسع في السعودية أو الإمارات أو قطر أو الكويت أو البحرين أو عُمان.", f: FEAT_AR },
     b: { name: "Europe Market Entry", dir: "منطقة الخليج إلى أوروبا", desc: "للشركات والمستثمرين من الخليج الذين يستهدفون ألمانيا أو فرنسا أو بريطانيا أو إيطاليا أو إسبانيا أو هولندا. مع واجهة عربية كاملة.", f: ["منطق التقييم نفسه بخمسة عوامل، مطبّقاً على الأسواق الأوروبية المستهدفة", "مقارنة محايدة للأسواق الأوروبية، بما في ذلك القطاعات الملتزمة بأحكام الشريعة", "قسم خاص بألمانيا وشركات منطقة DACH", "واجهة بالعربية والألمانية والإنجليزية", ...FEAT_AR.slice(4)] },
-    pf: "إلى المعرض", signedAs: "مسجّل باسم", logout: "تسجيل الخروج", signin: "تسجيل الدخول", legal: "المعلومات القانونية", disc: "أساس قرار قائم على قواعد ثابتة. ليس استشارة قانونية أو ضريبية أو استثمارية. جميع المعلومات دون ضمان.", langs: "اللغة",
+    pf: "إلى المعرض", signedAs: "مسجّل باسم", logout: "تسجيل الخروج", signin: "تسجيل الدخول", legal: "المعلومات القانونية", imp: "بيانات الجهة المشغّلة", priv: "الخصوصية", disc: "أساس قرار قائم على قواعد ثابتة. ليس استشارة قانونية أو ضريبية أو استثمارية. جميع المعلومات دون ضمان.", langs: "اللغة",
     opts: "كيف تريد أن تبدأ؟", optsHint: "ينطبق اختيارك على الأداتين ويُحفظ. تسجيل الدخول مطلوب للحساب فقط ويتم هنا فقط.",
     mDemo: "التجربة ببيانات تجريبية", mDemoD: "بدون تسجيل دخول. البيانات النموذجية مملوءة مسبقًا.",
     mAccount: "بحساب وبيانات محفوظة", mAccountD: "سجّل الدخول بالبريد الإلكتروني. تُحفظ تحليلاتك وتتوفر على أي جهاز.",
@@ -162,13 +162,13 @@ export default function Root() {
   }, [route, lang, isRTL, P.bg]);
 
   // Navigation by state first (works even where the preview sandbox blocks hash navigation); the URL hash is best-effort.
-  const nav = r => {
+  const nav = (r, a) => {
     if (r === "gcc" || r === "europe") {
       if (mode === "account" && !user) { setNeedLogin(true); window.scrollTo(0, 0); return; }
       const start = mode === "demo" ? "testdata" : upload ? "upload" : "";
       if (start) backend.safeLSSet("me_start", start); else backend.safeLSDel("me_start");
     }
-    try { window.history.pushState(null, "", r === "hub" ? window.location.pathname + window.location.search : r === "legal" ? "#rechtliches" : "#" + r); } catch (e) { /* sandboxed preview */ } setRoute(r); window.scrollTo(0, 0);
+    try { window.history.pushState(null, "", r === "hub" ? window.location.pathname + window.location.search : r === "legal" ? "#rechtliches" + (a ? "-" + a : "") : "#" + r); } catch (e) { /* sandboxed preview */ } setRoute(r); window.scrollTo(0, 0);
   };
   const goHub = arg => { if (arg === "login") setNeedLogin(true); try { window.history.pushState(null, "", window.location.pathname + window.location.search); } catch (e) { /* sandbox */ } setRoute("hub"); setLangState(readLang()); setDark(readTheme()); window.scrollTo(0, 0); };
   const selectMode = m => {
@@ -235,7 +235,10 @@ export default function Root() {
     </main>
     <footer style={{ padding: "22px 24px 30px", borderTop: `1px solid ${P.edge}`, color: P.sub, fontSize: 12.5, lineHeight: 1.7, textAlign: "center" }}>
       <p style={{ margin: "0 0 6px" }}>{T.disc}</p>
-      <a href="#rechtliches" onClick={e => { e.preventDefault(); nav("legal"); }} style={{ color: P.sub, textDecoration: "underline", textUnderlineOffset: 3, minHeight: 44, display: "inline-flex", alignItems: "center" }}>{T.legal}</a>
+      <div style={{ display: "flex", justifyContent: "center", flexWrap: "wrap", columnGap: 22 }}>
+        <a href="#rechtliches-impressum" data-testid="hub-impressum" onClick={e => { e.preventDefault(); nav("legal", "impressum"); }} style={{ color: P.sub, textDecoration: "underline", textUnderlineOffset: 3, minHeight: 44, display: "inline-flex", alignItems: "center" }}>{T.imp}</a>
+        <a href="#rechtliches-datenschutz" data-testid="hub-datenschutz" onClick={e => { e.preventDefault(); nav("legal", "datenschutz"); }} style={{ color: P.sub, textDecoration: "underline", textUnderlineOffset: 3, minHeight: 44, display: "inline-flex", alignItems: "center" }}>{T.priv}</a>
+      </div>
     </footer>
   </div>;
 }

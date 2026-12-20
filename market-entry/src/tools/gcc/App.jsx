@@ -3741,6 +3741,13 @@ const SOCIAL_ICONS = {
   apple: <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9s-1.9-.9-3.200-.8c-1.600 0-3.100 1-4 2.400-1.700 3-.4 7.300 1.200 9.700.8 1.200 1.800 2.500 3 2.400 1.200 0 1.700-.8 3.100-.8s1.900.8 3.200.7c1.300 0 2.200-1.200 3-2.400.9-1.300 1.300-2.700 1.300-2.800 0 0-2.500-1-2.500-3.800zM14 5.400c.7-.8 1.100-1.900 1-3-.9 0-2.100.6-2.800 1.400-.6.700-1.100 1.800-1 2.900 1.100.1 2.100-.5 2.800-1.300z"/></svg>,
   github: <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 00-3.800 23.400c.6.1.8-.3.8-.6v-2c-3.300.7-4-1.600-4-1.600-.6-1.400-1.400-1.800-1.400-1.800-1-.7.1-.7.1-.7 1.200.1 1.800 1.200 1.800 1.200 1 1.800 2.800 1.300 3.500 1 .1-.8.4-1.300.7-1.600-2.700-.3-5.500-1.300-5.500-5.900 0-1.300.5-2.400 1.200-3.200-.1-.3-.5-1.500.1-3.200 0 0 1-.3 3.300 1.200a11.500 11.500 0 016 0c2.300-1.500 3.300-1.200 3.300-1.200.7 1.700.2 2.900.1 3.200.8.800 1.200 1.900 1.200 3.200 0 4.600-2.800 5.600-5.500 5.900.4.400.8 1.100.8 2.200v3.300c0 .3.2.7.8.6A12 12 0 0012 .5z"/></svg>
 };
+const QS_SIZES = [{ id: "s", revenue: 5, employees: 40 }, { id: "m", revenue: 40, employees: 250 }, { id: "l", revenue: 200, employees: 1200 }];
+const QS_BUDGETS = [1, 3, 10, 25];
+const QS_TXT = {
+  de: { title: "Schnellstart in 3 Fragen", q1: "Welche Branche?", q2: "Wie groß ist das Unternehmen?", q3: "Wie hoch ist das Expansionsbudget?", pick: "Bitte wählen", unit: "Mio. €", s: "Klein (5 Mio. € Umsatz, 40 Mitarbeitende)", m: "Mittel (40 Mio. €, 250)", l: "Groß (200 Mio. €, 1.200)" },
+  en: { title: "Quick start in 3 questions", q1: "Which industry?", q2: "How big is the company?", q3: "What is the expansion budget?", pick: "Please choose", unit: "€M", s: "Small (€5M revenue, 40 staff)", m: "Mid size (€40M, 250)", l: "Large (€200M, 1,200)" },
+  ar: { title: "بداية سريعة في 3 أسئلة", q1: "ما القطاع؟", q2: "ما حجم الشركة؟", q3: "ما ميزانية التوسع؟", pick: "اختر", unit: "مليون يورو", s: "صغيرة (5 مليون يورو إيرادات، 40 موظفاً)", m: "متوسطة (40 مليون، 250)", l: "كبيرة (200 مليون، 1200)" }
+};
 function GCCMarketEntryApp({ onHub, skipIntro }) {
   const [showIntro, setShowIntro] = useState(!skipIntro);
   const [lang, setLang] = useState(() => {
@@ -4983,6 +4990,32 @@ function GCCMarketEntryApp({ onHub, skipIntro }) {
                   {t.extractedBadge}
                 </p>}
             </div>}
+
+          <div className="p-5 mb-4 facet-card" role="group" aria-label={QS_TXT[lang].title} style={{
+          background: cardBg,
+          border: `1px solid ${lineColor}`
+        }}>
+            <p style={{ fontFamily: fontDisplay, color: ink, margin: "0 0 10px" }}>{QS_TXT[lang].title}</p>
+            <div style={{ display: "grid", gap: 10, gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))" }}>
+              <Field label={QS_TXT[lang].q1} subtleInk={subtleInk} fontBody={fontBody}>
+                <select style={inputStyle} value={form.industry} onChange={e => setForm({ ...form, industry: e.target.value })}>
+                  {Object.entries(t.industries).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+                </select>
+              </Field>
+              <Field label={QS_TXT[lang].q2} subtleInk={subtleInk} fontBody={fontBody}>
+                <select style={inputStyle} value={QS_SIZES.find(z => String(z.revenue) === String(form.revenue))?.id || ""} onChange={e => { const z = QS_SIZES.find(x => x.id === e.target.value); if (z) setForm({ ...form, revenue: String(z.revenue), employees: String(z.employees) }); }}>
+                  <option value="">{QS_TXT[lang].pick}</option>
+                  {QS_SIZES.map(z => <option key={z.id} value={z.id}>{QS_TXT[lang][z.id]}</option>)}
+                </select>
+              </Field>
+              <Field label={QS_TXT[lang].q3} subtleInk={subtleInk} fontBody={fontBody}>
+                <select style={inputStyle} value={QS_BUDGETS.includes(Number(form.budget)) ? form.budget : ""} onChange={e => { if (e.target.value) setForm({ ...form, budget: e.target.value }); }}>
+                  <option value="">{QS_TXT[lang].pick}</option>
+                  {QS_BUDGETS.map(b => <option key={b} value={String(b)}>{b} {QS_TXT[lang].unit}</option>)}
+                </select>
+              </Field>
+            </div>
+          </div>
 
           <form onSubmit={handleAnalyze} className="p-7 facet-card" style={{
           background: cardBg,

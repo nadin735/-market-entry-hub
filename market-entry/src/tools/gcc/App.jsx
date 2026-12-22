@@ -1,3 +1,6 @@
+import { playersFor } from "../../intel.jsx";
+import { downloadPdf } from "../../pdfDownload.js";
+import { Toc } from "../../Toc.jsx";
 import React, { useState, useEffect, useRef } from "react";
 import * as backend from "../../backend.js";
 import { readTheme, writeTheme } from "../../theme.js";
@@ -3247,7 +3250,7 @@ function PlanReportDoc({ rec, t, lang, entryPlanDisplay, detailedSteps, finModel
         {kv(L.audience, opp.audience)}
         {opp.drivers && kv(L.drivers, opp.drivers.join("; "))}
         {kv(L.trend, opp.trend)}
-        {comp.players && kv(L.players, comp.players.join("; "))}
+        {comp.players && kv(L.players, playersFor(target, rec, lang, comp.players).join("; "))}
         {kv(L.gap, comp.gap)}
         {kv(L.tax, reg.corporateTax)}
         {kv(L.vat, reg.vat)}
@@ -3510,7 +3513,7 @@ function Header({
       link.href = MARK_IMG;
     } catch (e) {}
   }, []);
-  return <div className="flex items-center justify-between px-6 py-4 app-header" style={{
+  return <div className="flex items-center justify-between flex-wrap gap-3 px-4 sm:px-6 py-4 app-header" style={{
     borderBottom: `1px solid ${lineColor}`
   }}>
       <div className="flex items-center gap-3 cursor-pointer" onClick={onLogoClick}>
@@ -3540,7 +3543,7 @@ function Header({
               {l.toUpperCase()}
             </button>)}
         </div>
-        {session && <button onClick={onLogout} className="p-2 rounded-md" style={{
+        {session && session !== "demo" && <button onClick={onLogout} className="p-2 rounded-md" style={{
         border: `1px solid ${lineColor}`
       }} title={t.logout}>
             <LogOut size={16} color={ink} />
@@ -5232,24 +5235,25 @@ const renderCountryDetail = (country, s) => {
             fontWeight: 600
           }}>{rec.input.companyName}</h1>
             <div className="flex items-center gap-2 no-print"> 
-              <button onClick={() => setPrintMode("summary")} className="flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium" style={{
+              <button onClick={() => downloadPdf("summary", rec.input.companyName)} className="flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium" style={{
               border: `1px solid ${palette.gold}`,
               background: palette.gold,
               color: "#14100A"
             }}>
                 {t.exportPdfSummary}
               </button>
-              <button onClick={() => setPrintMode("memo")} data-testid="memo-btn" className="flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium" style={{ border: `1px solid ${palette.gold}`, color: palette.gold }}>
+              <button onClick={() => downloadPdf("memo", rec.input.companyName)} data-testid="memo-btn" className="flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium" style={{ border: `1px solid ${palette.gold}`, color: palette.gold }}>
                 {intelA.L.memoBtn}
               </button>
             </div>
           </div>
-          <p className="no-print" style={{ color: subtleInk, fontSize: 12, margin: "0 0 6px" }}>{lang === "ar" ? "يفتح الزر نافذة الطباعة في المتصفح، اختر هناك «حفظ كملف PDF»." : lang === "en" ? "The buttons open your browser\u2019s print dialog: choose \u201cSave as PDF\u201d there." : "Die Knöpfe öffnen den Druckdialog des Browsers: dort „Als PDF speichern“ wählen."}</p>
+          <p className="no-print" style={{ color: subtleInk, fontSize: 12, margin: "0 0 6px" }}><button type="button" onClick={() => setPrintMode("summary")} style={{ textDecoration: "underline" }}>{lang === "ar" ? "أو اطبع الخطة" : lang === "en" ? "Or print the plan" : "Oder den Plan drucken"}</button></p>
           <p style={{
           color: subtleInk,
           marginBottom: 28
         }}>{t.industries[rec.input.industry]} · {t.resultTitle}</p>
 
+          <Toc lang={lang} bg={bg} ink={subtleInk} line={lineColor} />
           <KpiStrip A={intelA} rec={rec} th={intelTh} lang={lang} t={t} getTimelineLabel={getTimelineLabel} breakEven={intelBE} />
           <SourcesJump lang={lang} th={intelTh} />
           <WhyPanel A={intelA} th={intelTh} lang={lang} />
@@ -6219,7 +6223,7 @@ const renderCountryDetail = (country, s) => {
               }}>{country} {country === rec.rec.targetMarket && <span style={{ color: palette.gold }}>■</span>}</p>
                   <p style={{ color: subtleInk, fontSize: 9.5, marginBottom: 2 }}>{t.keyPlayersLabel}</p>
                   <ul style={{ margin: 0, padding: 0, listStyle: "none", marginBottom: 8 }}>
-                    {ca.players.map((p, i) => <li key={i} style={{ color: ink, fontSize: 11.5, marginBottom: 3, display: "flex", gap: 6 }}>
+                    {playersFor(country, rec, lang, ca.players).map((p, i) => <li key={i} style={{ color: ink, fontSize: 11.5, marginBottom: 3, display: "flex", gap: 6 }}>
                       <span style={{ color: palette.gold }}>·</span>{p}
                     </li>)}
                   </ul>

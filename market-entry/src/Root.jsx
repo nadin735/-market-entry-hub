@@ -191,7 +191,7 @@ export default function Root() {
       <img src={COIN} alt="EU GCC Bridge" style={{ height: 40, width: 40, borderRadius: "50%" }} /><span style={{ fontSize: 20, fontWeight: 600 }}>{T.brand}</span>
     </a>
     <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-    {user ? <span data-testid="hub-user" style={{ fontSize: 13, color: P.soft }}>{T.signedAs} <strong style={{ fontWeight: 600 }}>{user.name}</strong> · <button type="button" onClick={logout} style={{ color: P.gold, textDecoration: "underline", textUnderlineOffset: 3, minHeight: 44 }}>{T.logout}</button></span>
+    {user && user.name !== "Demo" ? <span data-testid="hub-user" style={{ fontSize: 13, color: P.soft }}>{T.signedAs} <strong style={{ fontWeight: 600 }}>{user.name}</strong> · <button type="button" onClick={logout} style={{ color: P.gold, textDecoration: "underline", textUnderlineOffset: 3, minHeight: 44 }}>{T.logout}</button></span>
       : null}
     <ThemeToggle dark={dark} lang={lang} onToggle={toggleTheme} color={P.sub} border={P.line} />
     <div role="group" aria-label={T.langs} style={{ display: "flex", borderRadius: 6, overflow: "hidden", border: `1px solid ${P.line}` }}>

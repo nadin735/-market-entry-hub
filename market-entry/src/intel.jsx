@@ -422,8 +422,8 @@ export function ScoringPanel({ rec, A, th, lang, factorLabels, parts, w, setW })
     <p style={{ color: th.ink, fontSize: 12, fontWeight: 600, margin: "0 0 4px" }}>{L.live}</p>
     <div data-testid="live-ranking">{live.map(([c, v], i) => { const d = baseRank[c] - (i + 1); return <div key={c} style={{ display: "flex", alignItems: "center", gap: 10, padding: "3px 0", fontSize: 12.5, color: th.ink }}>
       <span style={{ width: 18, color: th.subtleInk }}>{i + 1}</span><span style={{ width: 80, fontWeight: i === 0 ? 700 : 400 }}>{c}</span>{bar(v, th, i === 0 ? th.accent : th.pos)}<span style={{ width: 42, textAlign: "end" }}>{Math.round(v * 10) / 10}</span>
-      <span style={{ width: 70, fontSize: 11, color: d > 0 ? th.pos : d < 0 ? th.neg : th.subtleInk }} dir="ltr">{d > 0 ? "+" + d : d < 0 ? "" + d : "n/a"} {d !== 0 ? "" : ""}</span></div>; })}</div>
-    <p style={{ color: th.subtleInk, fontSize: 10.5, margin: "2px 0 0" }}>{L.vsBase}</p>
+      <span style={{ width: 70, fontSize: 11, color: d > 0 ? th.pos : d < 0 ? th.neg : th.subtleInk }} dir="ltr">{d > 0 ? "+" + d : d < 0 ? "" + d : ""}</span></div>; })}</div>
+    {live.some(([c], i) => baseRank[c] !== i + 1) && <p style={{ color: th.subtleInk, fontSize: 10.5, margin: "2px 0 0" }}>{L.vsBase}</p>}
 
     <p style={{ color: th.ink, fontSize: 13, fontWeight: 600, margin: "20px 0 2px" }}>{L.sensTitle}</p>
     <p style={{ color: th.subtleInk, fontSize: 11.5, margin: "0 0 8px" }}>{L.sensIntro}</p>
@@ -444,10 +444,23 @@ export function ScoringPanel({ rec, A, th, lang, factorLabels, parts, w, setW })
 /* ---------- competitor structure ---------- */
 const OVERLAP = { medtech: /health|med|pharma|hospital/i, manufacturing: /industr|chem|manufact|auto/i, software: /software|digital|telecom|it\b|tech/i, consumer: /retail|consumer|food|e-?commerce|duty/i, energy: /energy|oil|power|aramco/i, finance: /bank|financ|insur|islamic/i, logistics: /logist|port|freight|dp world|aviation/i, realEstate: /real estate|immobil|property|emaar/i, sovereignInvestment: /invest|sovereign|fund/i, halalFood: /food|halal|retail/i, islamicFinance: /bank|financ|islamic/i, renewableEnergy: /energy|power|renew/i, luxuryRetail: /retail|luxur|fashion/i };
 const COMP_SRC = { Germany: "Fortune 500 Europe 2025 (Umsatzrangfolge)", UK: "Fortune 500 Europe 2025 (Umsatzrangfolge)", Kuwait: "KFH Pressemitteilung 2024 (Fusion mit Ahli United Bank Kuwait)", Bahrain: "KFH Pressemitteilung 2022 bis 2024 (Übernahme Ahli United Bank)", Saudi: "Al Rajhi Geschäftsbericht 2023 (Eigenangabe: größte Islamic Bank der Welt)", Qatar: "The Banker, Top 1000 World Banks, Ausgabe 2021 (QNB, laut Qatar Tribune)", Italy: "WorldAtlas (Generali, Prämienvolumen ohne Jahresangabe)", Netherlands: "Anadolu Agency 2025 (ASML wertvollstes Unternehmen Europas)" };
+// Wettbewerber passend zur Branche der Beispielfirma statt der größten Konzerne des Landes
+const SECTOR_PLAYERS = { UAE: { software: {
+  de: ["G42 (KI, Software und Cloud, Abu Dhabi)", "Core42 (Software und Cloud, G42 Gruppe)", "e& enterprise (digitale Dienste und IT, e& Gruppe)"],
+  en: ["G42 (AI, software and cloud, Abu Dhabi)", "Core42 (software and cloud, G42 group)", "e& enterprise (digital and IT services, e& group)"],
+  ar: ["G42 (برمجيات وذكاء اصطناعي، أبوظبي)", "Core42 (برمجيات وسحابة، مجموعة G42)", "e& enterprise (خدمات رقمية، مجموعة e&)"],
+} } };
+
+export function playersFor(country, rec, lang, fallback) {
+  const own = SECTOR_PLAYERS[country]?.[rec.rec.prioritySector] || SECTOR_PLAYERS[country]?.[rec.input.industry];
+  return (own && (own[lang] || own.en)) || fallback || [];
+}
+
 export function CompetitorBlock({ rec, A, th, lang, data, t }) {
   const L = A.L, ca = (data.COMPETITOR_ANALYSIS || {})[A.target]; if (!ca) return null;
   const re = OVERLAP[rec.rec.prioritySector] || OVERLAP[rec.input.industry];
-  const rows = (ca.players || []).map(p => { const m = p.match(/^(.*?)\s*\((.*)\)\s*$/); const name = m ? m[1] : p, seg = m ? m[2] : "n/a"; const hit = re && re.test(p); const adj = !hit && re && /./.test(seg) && false; return { name, seg, ov: hit ? L.ovD : L.ovL, hit }; });
+  const own = SECTOR_PLAYERS[A.target]?.[rec.rec.prioritySector] || SECTOR_PLAYERS[A.target]?.[rec.input.industry];
+  const rows = ((own && (own[lang] || own.en)) || ca.players || []).map(p => { const m = p.match(/^(.*?)\s*\((.*)\)\s*$/); const name = m ? m[1] : p, seg = m ? m[2] : "n/a"; const hit = re && re.test(p); const adj = !hit && re && /./.test(seg) && false; return { name, seg, ov: hit ? L.ovD : L.ovL, hit }; });
   const pos = rows.some(r => r.hit) ? (rec.rec.entryStrategy === "distributorPartner" ? L.posPartner : L.posDirect) : L.posNiche;
   const td = { padding: "6px 8px", fontSize: 12, color: th.ink, borderBottom: `1px solid ${th.lineColor}` };
   return <section data-testid="competitor-block" style={card(th)}>
@@ -457,7 +470,7 @@ export function CompetitorBlock({ rec, A, th, lang, data, t }) {
       <tbody>{rows.map((r, i) => <tr key={i}><td style={{ ...td, fontWeight: 600 }}>{r.name}</td><td style={td}>{r.seg}</td><td style={{ ...td, color: r.hit ? th.neg : th.subtleInk }}>{r.ov}</td></tr>)}</tbody>
     </table></div>
     <p style={{ color: th.subtleInk, fontSize: 10.5, margin: "6px 0 10px" }}>{L.heur} {L.compNote}</p>
-    {COMP_SRC[A.target] && <SourceLine source={COMP_SRC[A.target]} lang={lang} th={th} />}
+    {(own ? "G42, Core42, e& enterprise" : COMP_SRC[A.target]) && <SourceLine source={own ? "G42, Core42, e& enterprise (Unternehmensangaben)" : COMP_SRC[A.target]} lang={lang} th={th} />}
     <p style={{ color: th.ink, fontSize: 12.5, margin: "0 0 6px" }}><strong>{L.cGap}:</strong> {ca.gap}</p>
     <p style={{ color: th.ink, fontSize: 12.5, margin: 0 }}><strong>{L.cPos}:</strong> {pos} <Status kind="estimate" lang={lang} th={th} /></p>
   </section>;
